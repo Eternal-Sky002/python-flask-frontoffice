@@ -24,7 +24,10 @@ class PlainTransactionSchema(Schema):
     id = fields.Int(dump_only = True)
     transaction_time = fields.Str(dump_only = True)
     qty = fields.Int(required = True)
-    status = fields.Int(dump_only=True)
+
+class StatusSchema(Schema):
+    id = fields.Int(dump_only=True)
+    nama_status = fields.Str(required=True)
 
 class ItemSchema(PlainItemSchema):
     store_id = fields.Int(required = True, load_only = True)
@@ -57,6 +60,7 @@ class TransactionSchema(PlainTransactionSchema):
     user_id = fields.Int(required = True, load_only = True)
     user = fields.Nested(UserSchema(), dump_only = True)
     item = fields.Nested(PlainItemSchema(), dump_only = True)
+    transaction_status = fields.Nested(StatusSchema(), dump_only=True)
     
 class UserRegisterSchema(UserSchema):
     email = fields.Str(required = True)

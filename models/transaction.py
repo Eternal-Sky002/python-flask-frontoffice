@@ -12,4 +12,4 @@ class TransactionModel(db.Model):
     status = db.Column(db.Integer, db.ForeignKey("status.id"), unique = False, nullable = False)
     user = db.relationship("UserModel", back_populates="transactions")
     item = db.relationship("ItemModel", back_populates = "transactions")
-    # status = db.relationship("StatusModel", back_populates = "transactions")
+    transaction_status = db.relationship("StatusModel", back_populates = "transactions")

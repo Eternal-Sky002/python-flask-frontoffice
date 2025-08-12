@@ -46,7 +46,7 @@ class UserLogin(MethodView):
         if user and pbkdf2_sha256.verify(user_data["password"], user.password):
             access_token = create_access_token(identity=str(user.id), fresh=True)
             refresh_token = create_refresh_token(str(user.id))
-            return {"access_token": access_token, "refresh_token": refresh_token, "role": user.role}, 200
+            return {"access_token": access_token, "refresh_token": refresh_token, "role": user.role, "user_id": user.id}, 200
 
         abort(401, message="Invalid credentials.")
 
